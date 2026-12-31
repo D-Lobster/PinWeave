@@ -32,7 +32,7 @@ description: "规划、绘制或审查通用 PCB 的布局、布线、铺铜、�
 
 ## 按需看图
 
-依据问题选读[布局](references/placement.md)、[走线](references/routing.md)、[铺铜](references/copper.md)、[工艺](references/dfm.md)或[专题索引](references/visual-reference.md)。改后按[视觉审核](references/visual-review.md)复查。
+按问题查[图 1–50](references/PinWeave_Atlas.html#1)，按布局、走线、铺铜、工艺或视觉审核筛选。
 
 ## 修改与验收
 

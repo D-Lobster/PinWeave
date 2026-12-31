@@ -54,17 +54,74 @@ class PluginTests(unittest.TestCase):
             self.assertTrue(json.loads(lines[2].removeprefix('description: ')))
             self.assertEqual(lines[3], '---')
             for file in re.findall(r'\]\(([^)]+)\)', md):
-                self.assertTrue((S/name/file).is_file(), file)
+                self.assertTrue((S/name/file.split('#')[0]).is_file(), file)
 
     def test_placement_assets(self):
-        ref = S/'pinweave-placement'/'references'
+        ref = ROOT/'scripts/atlas-source/pinweave-placement'/'references'
         for i in range(63,67):
             name = f'p{i}.svg'
             self.assertIn(name, (ref/'atlas.md').read_text('utf8'))
             self.assertTrue(ET.parse(ref/name).getroot().tag.endswith('}svg'))
 
+    def test_placement_links(self):
+        import re
+        folder = S/'pinweave-placement'
+        guide = folder/'references/decisions.md'
+        self.assertIn('(references/decisions.md)', (folder/'SKILL.md').read_text('utf8'))
+        for page in [folder/'SKILL.md', guide]:
+            for target in re.findall(r'\]\(([^)]+)\)', page.read_text('utf8')):
+                if not target.startswith('https://'):
+                    self.assertTrue((page.parent/target.split('#')[0]).is_file(), target)
+
+    def test_placement_gallery(self):
+        import re
+        base = S/'pinweave-placement'
+        gallery = ROOT/'scripts/atlas-source/pinweave-placement/references/gallery'
+        index = gallery/'index.md'
+        self.assertIn('(../pinweave-pcb/references/PinWeave_Atlas.html#67)', (base/'SKILL.md').read_text('utf8'))
+        docs = set(gallery.glob('*.md')) - {index}
+        links = re.findall(r'\]\(([^)]+[.]md)\)', index.read_text('utf8'))
+        self.assertEqual({gallery/x for x in links}, docs)
+        images = []
+        for doc in docs:
+            page = doc.read_text('utf8')
+            self.assertIn('https://', page)
+            self.assertIn('(index.md)', page)
+            images.extend(re.findall(r'\]\((p[0-9]+[.]svg)\)', page))
+        self.assertCountEqual(images, [f'p{i}.svg' for i in range(67,127)])
+        for name in images:
+            svg = ET.parse(gallery/name).getroot()
+            self.assertEqual(len(svg.findall('{*}g')), 2, name)
+            self.assertTrue(svg.findtext('{*}desc'), name)
+            for panel in svg.findall('{*}g'):
+                self.assertGreater(len(panel.findall('{*}text')), 1, name)
+
+    def test_offline_atlas(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('atlas', ROOT/'scripts/atlas.py')
+        atlas = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(atlas)
+        self.assertTrue(atlas.DEST.read_bytes() == atlas.render().encode(), 'Run python scripts/atlas.py')
+        self.assertEqual(len(atlas.collect()), 126)
+
+    def test_atlas_runtime(self):
+        import re
+        files = (ROOT/'scripts/runtime-files.txt').read_text('utf8').splitlines()
+        self.assertEqual([x for x in files if x.endswith('PinWeave_Atlas.html')],
+                         ['skills/pinweave-pcb/references/PinWeave_Atlas.html'])
+        self.assertFalse(any(x.startswith('skills/') and x.endswith('.svg') for x in files))
+        for key in ('pcb', 'rf-pcb', 'placement'):
+            for page in (S/('pinweave-'+key)).rglob('*.md'):
+                for link in re.findall(r'\]\(([^)]+)\)', page.read_text('utf8')):
+                    if link.startswith('https://'):
+                        continue
+                    path, _, fragment = link.partition('#')
+                    self.assertIn((page.parent/path).resolve().relative_to(ROOT).as_posix(), files)
+                    if path.endswith('.html') and fragment:
+                        self.assertIn(int(fragment), range(1, 127))
+
     def test_rf_atlas(self):
-        ref = S/'pinweave-rf-pcb'/'references'
+        ref = ROOT/'scripts/atlas-source/pinweave-rf-pcb'/'references'
         atlas = (ref/'atlas.md').read_text('utf-8')
         for i in range(51, 63):
             name = f'images/rf-{i}.svg'

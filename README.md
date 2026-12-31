@@ -1,4 +1,4 @@
-# PinWeave 0.6.0
+# PinWeave 0.7.0
 
 [Download plugin ZIP](https://github.com/D-Lobster/PinWeave/releases/latest) | [MIT License](LICENSE)
 
@@ -9,8 +9,8 @@
 | [功能与电气审查](skills/pinweave-review/SKILL.md) | 从使用场景梳理信号链，按独立需求检查端点、IO 复用及固件映射 |
 | [绘制](skills/pinweave-draw/SKILL.md) | 将逐脚表与路径转为局部正交导线，拆分分支，按需预查碰撞 |
 | [PCB](skills/pinweave-pcb/SKILL.md) | 结合结构、芯片指南和板厂工艺，规划布局与布线，分层复核走线、地铜和装配风险 |
-| [器件布局](skills/pinweave-placement/SKILL.md) | H08 布线前比较摆件、飞线和装配空间 |
-| [射频 PCB](skills/pinweave-rf-pcb/SKILL.md) | 沿焊盘核对匹配支路、馈线、参考地与天线净空，附[图 51–62](skills/pinweave-rf-pcb/references/atlas.md) |
+| [器件布局](skills/pinweave-placement/SKILL.md) | H08 布线前比较摆件、回流和装配空间 · [10 家原厂案例与 60 组自绘对照](skills/pinweave-pcb/references/PinWeave_Atlas.html#67) |
+| [射频 PCB](skills/pinweave-rf-pcb/SKILL.md) | 沿焊盘核对匹配支路、馈线、参考地与天线净空，附[图 51–62](skills/pinweave-pcb/references/PinWeave_Atlas.html#51) |
 | [排版](skills/pinweave-layout/SKILL.md) | 按截图安排紧凑分区、短直走线和文字，用实测外框检查遮挡，定位网络分支 |
 | [桌面接口](skills/pinweave-easyeda/SKILL.md) | 在嘉立创 EDA 专业版核对目标、导出 PNG、网表与 DRC，按授权调整，保存重开 |
 | [交付复核](skills/pinweave-verify/SKILL.md) | 核对整板引脚、NC、授权改动、符号与焊盘编号、可比较的物料标称值 |
@@ -45,3 +45,9 @@ python -B -X utf8 skills/pinweave-layout/tools/layout.py skills/pinweave-layout/
 ## PCB 原厂指南
 
 按需参考 [Nordic 射频布局](https://docs.nordicsemi.com/r/bundle/ps_nrf52832/page/ref_circuitry.html)、[TI 高速回流 §3.5](https://www.ti.com/lit/an/slla414a/slla414a.pdf)、[乐鑫双层板布局](https://docs.espressif.com/projects/esp-hardware-design-guidelines/zh_CN/latest/esp32/pcb-layout-design.html)。
+
+## 离线图册
+
+打开 [PinWeave Atlas](skills/pinweave-pcb/references/PinWeave_Atlas.html)，按编号、主题或厂商查阅 126 张图。图 1 提供图层演示，图 67 提供同步 Buck 换流演示。原厂链接需联网。图层和电流路径仅用于教学。
+
+维护图例时编辑 scripts/atlas-source 内的图注和 SVG，运行 python -B -X utf8 scripts/atlas.py 重建图册。运行 python -B -X utf8 scripts/package_plugin.py 自动重建、自检并打包。构建素材不随插件安装。

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def build():
+    subprocess.run([sys.executable,'-B','-X','utf8',str(ROOT/'scripts/atlas.py')],check=True)
     subprocess.run([sys.executable,'-B','-X','utf8',str(ROOT/'scripts/selftest.py')],check=True)
     cfg = json.loads((ROOT/'plugin.json').read_text(encoding='utf-8'))
     paths = (ROOT/'scripts/runtime-files.txt').read_text(encoding='utf-8').splitlines()
