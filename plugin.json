@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pinweave-plugin",
+  "version": "0.6.0",
+  "description": "按产品需求梳理信号与 IO，绘制、整理和审查原理图，指导 PCB 布局布线、射频匹配与工艺复核，结合实机截图、网表和封装核实改动。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PinWeave",
+        "shortDescription": "原理图设计、PCB 布局布线与审核",
+        "longDescription": "从功能梳理信号链和软硬件接口。在嘉立创 EDA 专业版中绘图，复看实机截图，保存重开后核对引脚、变更范围、封装和物料。结合结构和工艺要求规划 PCB 布局与走线。已有网表和工程副本可离线审核。",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "logo": "./assets/pinweave.svg",
+        "composerIcon": "./assets/pinweave.svg",
+        "defaultPrompt": [
+          "按这份接线表画出局部电路，截图复查，保存后核对接线。",
+          "整理这页原理图，给我看调整前后截图，保持接线不变。",
+          "对照功能需求、固件和网表只读审查这份原理图，列出漏接、复用冲突和物料疑点。"
+        ]
+      }
+    }
+  }
+}

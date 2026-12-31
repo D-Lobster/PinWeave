@@ -1,0 +1,5 @@
+uid,ref,pin,net
+logic-1,U1,1,GND
+logic-1,U1,2,VDD
+cap-1,C1,1,VDD
+cap-1,C1,2,GND

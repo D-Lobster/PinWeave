@@ -1,0 +1,24 @@
+{
+  "project": "demo-project",
+  "page": "sch01",
+  "parts": [
+    {
+      "id": "example",
+      "ref": "U1",
+      "pins": [
+        {
+          "number": "1",
+          "nc": false,
+          "x": 10,
+          "y": 5
+        },
+        {
+          "number": "2",
+          "nc": true,
+          "x": 20,
+          "y": 5
+        }
+      ]
+    }
+  ]
+}

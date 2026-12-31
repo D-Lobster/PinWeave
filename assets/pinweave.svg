@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+<title>PinWeave</title><rect width="160" height="160" rx="36" fill="#102B38"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10">
+<path stroke="#EDF5F3" d="M42 126V36h54a26 26 0 1 1 0 52H63"/>
+<path stroke="#102B38" stroke-width="22" d="M64 56v13l46 46"/>
+<path stroke="#28DDAC" d="M64 56v13l46 46h12"/>
+</g>
+<g fill="#102B38" stroke-width="6"><circle cx="42" cy="126" r="8" stroke="#EDF5F3"/><circle cx="64" cy="56" r="7" stroke="#28DDAC"/><circle cx="122" cy="115" r="8" stroke="#28DDAC"/></g></svg>

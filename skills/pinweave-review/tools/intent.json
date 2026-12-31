@@ -1,0 +1,7 @@
+{
+  "requirements": {"Local supply bypass": ["supply", "return"]},
+  "signals": {
+    "supply": {"net": "VDD", "pins": [["U1", "2"], ["C1", "1"]], "source": "Example pin table, supply"},
+    "return": {"net": "GND", "pins": [["U1", "1"], ["C1", "2"]], "source": "Example pin table, return"}
+  }
+}

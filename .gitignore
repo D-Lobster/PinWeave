@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+dist/
+.venv/
+*.epro2
+*.eprj3
+*.epru
+*.log
+*.zip
+work/

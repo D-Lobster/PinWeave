@@ -1,0 +1,12 @@
+{
+  "components": {
+    "logic-1": {
+      "props": {"Designator": "U1"},
+      "pinInfoMap": {"1": {"net": "GND"}, "2": {"net": "VDD"}, "3": {"net": ""}}
+    },
+    "cap-1": {
+      "props": {"Designator": "C1"},
+      "pinInfoMap": {"1": {"net": "VDD"}, "2": {"net": "GND"}}
+    }
+  }
+}
