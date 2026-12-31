@@ -120,6 +120,16 @@ class PluginTests(unittest.TestCase):
                     if path.endswith('.html') and fragment:
                         self.assertIn(int(fragment), range(1, 127))
 
+    def test_h08_views(self):
+        folder = ROOT/'scripts/atlas-source/pinweave-placement/references/gallery'
+        for n in range(67,127):
+            svg = ET.parse(folder/f'p{n}.svg').getroot()
+            self.assertEqual(svg.get('viewBox'), '0 0 1040 346')
+            left, right = svg.findall('{*}g')
+            self.assertNotEqual(ET.tostring(left.find('{*}g')), ET.tostring(right.find('{*}g')))
+            for side in [left, right]:
+                self.assertEqual(len(side.find('{*}g').findall('{*}g')), 6)
+
     def test_rf_atlas(self):
         ref = ROOT/'scripts/atlas-source/pinweave-rf-pcb'/'references'
         atlas = (ref/'atlas.md').read_text('utf-8')
