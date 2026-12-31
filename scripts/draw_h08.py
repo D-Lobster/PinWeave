@@ -50,13 +50,79 @@ def panel(n,b):
  def cap(x,y):sm(x,y,'',True)
  def pair(x,y,n1,n2):
   via(x,y);via(x,y+48);text(x,y-16,n1);text(x,y+75,n2)
+ def power(x,y,label):
+  # SO-8 style top view. Source group at upper left, gate at lower left.
+  rect(x-43,y-38,86,76,'#142e3a','#95aebc',2,5)
+  rect(x+2,y-33,32,66,'#c7914b',k=3)
+  for j in range(4):
+   v=y-27+18*j
+   for dx in [-52,37]:rect(x+dx,v-5,15,10,Y,k=3)
+  rect(x-52,y-29,11,40,B,k=2)
+  dot(x-29,y-26,3,W,4)
+  text(x-21,y-3,'S',14,B);text(x-21,y+31,'G',14,G);text(x+19,y+5,'D',15,D)
+  text(x,y-46,label,13)
+ def qfn(x,y):
+  rect(x-46,y-46,92,92,'#192c36','#88aab3',2)
+  for i in [-30,-10,10,30]:
+   for e in [-45,45]:
+    rect(x+e-9,y+i-5,18,10,Y,k=3)
+    rect(x+i-5,y+e-9,10,18,Y,k=3)
+  rect(x-26,y-26,52,52,'#ae8049',k=3)
+  dot(x-39,y-39,3,W,4)
+  for i in [-17,17]:
+   for j in [-17,17]:via(x+i,y+j,B,5)
+  text(x,y+5,'EP',13)
  if n==67:
-  ic(240,120,'BUCK');bar(357,120,'L1');tr('280 120H314',A,13)
-  x=62 if b else 154
-  cap(x,120);tr(f'{x} 104H200',A,9);tr(f'{x} 136H200',B,9)
-  via(x-20,136,B);tr(f'{x-20} 136h20',B,7)
-  text(x,81,'CIN');text(196,77,'VIN');text(173,165,'PGND');text(295,94,'SW')
-  zone(x-14,57,230-x,123);text(347,201,'L1 在换流环外',15,G)
+  qfn(234,121);bar(362,111,'L1')
+  rect(277,99,44,43,'#b77d42',k=0)
+  for yy in [111,131]:tr(f'279 {yy}H319',A,9)
+  x=47 if b else 137
+  sm(x,121,'',True)
+  tr(f'{x} 105H{x+17}L{x+23} 111H189',A,9)
+  tr(f'{x} 137H{x+17}L{x+23} 131H189',B,9)
+  via(x-18,137,B);tr(f'{x-18} 137H{x}',B,6)
+  zone(x-13,81,207-x,77)
+  text(x,67,'CIN');text(158,96,'VIN',13);text(147,178,'PGND');text(305,84,'SW')
+  sm(435,127,'',True);tr('405 111H435',A,10);tr('435 143V169',B);via(435,169,B)
+  text(438,91,'COUT',13);text(235,206,'QFN · EP 透视',14)
+ elif n==86:
+  power(361,125,'Q1');x=80 if b else 157
+  ic(x,137,'DRV',False)
+  sm(251,152,'Rg',False,34);tr(f'{x+40} 152H235 M267 152H316',G,5)
+  tr(f'{x+40} 122H152V48H286V116H316' if b else '197 122H258L264 116H316',B,6)
+  tr('406 125H449',A,15);text(236,98 if not b else 34,'源极返回',14,B)
+  text(250,220,'独立返回至源极端 · 仅示驱动支路',13)
+ elif n==88:
+  power(284,66,'');power(284,177,'')
+  text(184,46,'HS');text(174,217,'LS')
+  x=40 if b else 141
+  sm(x,118,'',True);text(x+37,82,'CIN')
+  tr(f'{x} 102V12H353V66H329',A,10)
+  tr(f'{x} 134V168H239',B,11)
+  tr('239 57H213V122H350V177H329 M350 122H435',G,9)
+  text(409,106,'SW');text(91,35,'DC+');text(91,193,'DC−')
+ elif n==104:
+  ic(82,112,'RF',False)
+  yy=68 if b else 112
+  tr(f'122 112H181V{yy}H227 M259 {yy}H309V112H427',A,9)
+  sm(243,yy,'C1')
+  for j,xx in enumerate([181,309]):
+   sm(xx,130,'',True);tr(f'{xx} 146V168',B);via(xx,168,B)
+   text(xx,196,'L'+str(j+1),14)
+  via(427,112);text(416,92,'ANT');text(238,49,'π · 并 L / 串 C / 并 L',15)
+ elif n==106:
+  ic(98,121,'MCU');x=344 if b else 252
+  box(x,121,62,90,'XTAL','#496774')
+  for y,cy in [(106,84),(136,158)]:
+   rect(x-40,y-6,15,12,Y);tr(f'138 {y}H{x-33}',A,5)
+   u=x-66
+   sm(u,cy,'',True);tr(f'{u} {y}V{cy+(16 if cy<121 else -16)}',A,5)
+   v=47 if cy<121 else 195
+   tr(f'{u} {cy+(-16 if cy<121 else 16)}V{v}',B,4);via(u,v,B)
+   text(u-31,cy+5,'CL',13)
+  xx=222 if b else 370
+  tr(f'{xx} 39V193',R,5,1,'5 6');text(xx,24,'CLK',14,R)
+
  elif n==68:
   ic(122,119,'REG');bar(266,104,'L');tr('162 104H223',A,12);tr('309 104H417',A,11);via(417,104)
   plane(180,74,38,62);text(200,61,'SW')
@@ -93,7 +159,9 @@ def panel(n,b):
   cap(x,y);tr(f'{x} 94V{y-16}');tr(f'{x} {y+16}v18',B);via(x,y+34,B)
   text(220,69,'VOUT');text(142,191,'返回端',14,B)
  elif n==73:
-  ic(217,120,'AMP',False);port(40,105,'IN');port(433,105,'OUT')
+  for yy in [90,105,120,135]:
+   for xx in [177,257]:rect(xx-8,yy-4,16,8,Y)
+  box(217,113,68,64,'AMP');dot(193,90,3,W,4);text(217,56,'SOIC-8',14);port(40,105,'IN');port(433,105,'OUT')
   tr('68 105H177');tr('257 105H405')
   y=212 if b else 163;sm(217,y,'Rf',False,-19 if b else 30)
   tr(f'177 135H143V{y}H201',G,4);tr(f'233 {y}H{365 if b else 283}V105',G,4)
@@ -163,11 +231,6 @@ def panel(n,b):
     end=[378,102,240][i]
     tr(f'{x+41} 158L{end} 64',B if i else A,4,1,'6 6')
   text(240,231,'相序投影 · 非铜线' if b else '单元与端子相向',13)
- elif n==86:
-  x=84 if b else 193;ic(x,111,'DRV',False);ic(377,111,'FET',False)
-  sm(279,96,'Rg');tr(f'{x+40} 96H263 M295 96H337')
-  tr(f'{x+40} 126H149V204H306V126H337' if b else f'{x+40} 126H337',B)
-  text(333,162,'S',14,B);text(323,78,'G')
  elif n==87:
   tr('45 79H188 M292 79H437',A,29)
   for x in [183,297]:
@@ -178,12 +241,6 @@ def panel(n,b):
    else:tr(f'{x} 110V148L{to} 179',G,4)
    dot(sx if b else x,79 if b else 110,4,G);via(to,179,G,6)
   text(214,208,'IN+',14);text(266,208,'IN−',14);zone(155,99,170,32,'',G)
- elif n==88:
-  ic(268,67,'HS',False);ic(268,174,'LS',False)
-  x=64 if b else 169
-  cap(x,120);tr(f'228 67H{x}V104',A,12);tr(f'228 174H{x}V136',B,12)
-  tr('308 67H348V174H308 M348 120H420',A,13);text(409,100,'SW')
-  text(156,46,'DC+');text(154,203,'DC−')
  elif n==89:
   ic(387,119,'ADC',False)
   for y in [51,119,187]:sm(84,y)
@@ -263,10 +320,10 @@ def panel(n,b):
   if b:tr('239 137H313L350 174',B);via(350,174,B)
   else:tr('239 137H175',B)
   zone(156,122,110,51);text(204,220,'VSS_PA',14,B)
- elif n in (104,105,109):
+ elif n in (105,109):
   ic(90,126,'RX' if n==109 else 'RF',False)
   x=266 if b and n==109 else 184
-  y=166 if b and n==104 else 126
+  y=126
   sm(x+64,y,'' if n==109 else 'L1');via(421,126);text(421,101,'PORT',13)
   tr(f'130 126H{x}V{y}H{x+48} M{x+80} {y}H{x+103}V126H421',A,9)
   leg=180 if b and n==105 else y+18
@@ -277,13 +334,6 @@ def panel(n,b):
    tr('140 71H392' if not b else '145 107H294',R,5);text(178,53 if not b else 84,'TX',14,R)
    if not b:
     for u in range(149,391,35):via(u,95,B,5)
- elif n==106:
-  ic(113,120,'MCU');x=343 if b else 241
-  box(x,120,58,84,'XTAL','#556674')
-  for y in [105,135]:
-   rect(x-39,y-6,14,12,Y);tr(f'153 {y}H{x-35}',A,5)
-  tr('237 45V194' if b else '334 45V194',B,5,1,'5 6')
-  text(237 if b else 334,31,'CLK',14,B)
  elif n in (107,115):
   left=104 if b else 16
   rect(0,0,480,240,'#eef3f6',k=0,r=0)
@@ -349,9 +399,15 @@ def panel(n,b):
   hole(223,136 if b else 57);zone(183,95 if b else 17,80,80)
   text(64,93 if not b else 198,'出口');text(365,58,'同轴座')
  elif n in (117,118,120):
-  ic(94,115,'MCU');ic(381,115,'MEM',False)
+  ic(94,115,'MCU')
+  if n==118:
+   rect(330,68,82,94,'#102633','#88abae')
+   for col in range(5):
+    for row in range(5):dot(341+15*col,85+row*15,5,Y,3)
+   text(371,188,'BGA 焊盘投影',13)
+  else:ic(381,115,'MEM',False)
   if n==118 and b:
-   for j in range(3):tr(f'54 {100+j*15}L{421} {100+j*15}',G,3,1,'4 5');dot(54,100+j*15,4,G,4);dot(421,100+j*15,4,G,4)
+   for j in range(3):tr(f'54 {100+j*15}L{401} {100+j*15}',G,3,1,'4 5');dot(54,100+j*15,4,G,4);dot(401,100+j*15,4,G,4)
    text(238,52,'背向焊盘 · 飞线')
   else:
    bus(134,85,341,85,5) if n!=117 or not b else [tr(f'134 {85+15*i}H341',A,3,1,'5 4') for i in range(5)]

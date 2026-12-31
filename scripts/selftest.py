@@ -130,6 +130,18 @@ class PluginTests(unittest.TestCase):
             for side in [left, right]:
                 self.assertEqual(len(side.find('{*}g').findall('{*}g')), 6)
 
+    def test_atlas_query(self):
+        import runpy
+        env=runpy.run_path(str(S/'pinweave-pcb/references/atlas_query.py'))
+        search=env['search']
+        self.assertEqual([r['id'] for r in search('TI-ESD')],[18,78,91])
+        self.assertEqual([r['id'] for r in search('#067')],[67])
+        self.assertTrue(list(search('Nordic',True)))
+        rows=list(search(''))
+        self.assertEqual(len(rows),126)
+        for row in rows:
+            self.assertTrue(ET.fromstring(env['extract'](row)).tag.endswith('}svg'))
+
     def test_rf_atlas(self):
         ref = ROOT/'scripts/atlas-source/pinweave-rf-pcb'/'references'
         atlas = (ref/'atlas.md').read_text('utf-8')

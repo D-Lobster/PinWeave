@@ -1,16 +1,18 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PinWeave 0.7.1 · Layout Atlas</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PinWeave 0.7.2 · Layout Atlas</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172731;background:#f5f6f8;font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}button,select,input{font:inherit;color:inherit;cursor:pointer;border:1px solid #dfe4e8;border-radius:8px;background:white;padding:5px 11px}button:hover,a:hover{color:#007b6b;background:#e9f6f3}button:disabled{opacity:.4;cursor:default}button.on,.on{color:#006957;background:#dff2ed;border-color:transparent}header,.row,.tools,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:0 24px;height:64px;border-bottom:1px solid #e1e6eb;background:white}header strong{font-size:19px;letter-spacing:-.6px}header span{font-size:14px;color:#647384}.grow{flex:1}main{display:grid;grid-template-columns:268px minmax(0,1fr);height:calc(100dvh - 64px)}aside{background:white;border-right:1px solid #e1e6eb;display:flex;flex-direction:column;min-height:0;padding:16px 13px 0}input{width:100%;cursor:text;background:#f6f8fa;padding:9px 12px}select{width:100%;margin:10px 0}#tabs{display:flex;gap:4px;margin-top:12px}#tabs button{flex:1;padding:5px}#list{overflow:auto;margin-top:9px;padding-bottom:24px}#list button{display:flex;text-align:left;border:0;width:100%;font-size:13px;line-height:1.5;padding:10px 8px;gap:9px;margin:2px 0}small,.muted{color:#647788;font-size:12px}small{font:12px/1.65 ui-monospace,monospace}section{overflow:auto;padding:26px clamp(18px,3vw,58px)}article{max-width:1500px;margin:auto}.eyebrow{font-size:12px;letter-spacing:1px;font-weight:600;color:#087668}h1{font-size:clamp(21px,2vw,30px);letter-spacing:-.5px;margin:5px 0 21px;line-height:1.4}h2{font-size:16px;margin:0 0 10px}h3{font-size:13px;color:#087668;margin:20px 0 6px}p{margin:5px 0 12px}a{color:#076e64;text-decoration:none;display:block;margin:8px 0;overflow-wrap:anywhere}.paper,details{background:white;border:1px solid #e0e6eb;border-radius:15px;overflow:hidden}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:16px;align-items:start}.tools,footer{padding:13px 16px;font-size:13px}.tools button{padding:4px 9px}#canvas{overflow:auto;background-color:#f2f5f7;background-image:radial-gradient(#dce3e8 .8px,transparent .8px);background-size:14px 14px;padding:24px 12px;min-height:310px;display:grid;align-items:center;grid-template-columns:100%}#canvas svg{display:block;height:auto;max-width:none;margin:auto;box-shadow:0 2px 12px #1028380c}#info{padding:20px;line-height:1.83}#hint{padding:0 16px 15px;color:#5c6d7b;font-size:13px}.note{padding:15px 19px;border-left:3px solid #138975;background:#ecf7f4;margin:15px 0;border-radius:4px 10px 10px 4px}details{margin:16px 0;padding:16px 19px}summary{cursor:pointer;font-weight:600}#plane svg,#lab svg{max-width:780px;width:100%;display:block;margin:auto}#plane .row,#lab .row{margin:16px 0}.flow{animation:run 1.4s linear infinite}@keyframes run{to{stroke-dashoffset:-40}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}.wide .workspace{display:block}.wide #info{margin-top:16px}.wide aside{display:none}.wide main{display:block}.wide section{height:100%}body:not(.wide) #focus{color:#006957}@media(max-width:1240px){.workspace{grid-template-columns:100%}#info{padding:16px}}@media(max-width:740px){header{padding:9px;height:auto}header span{display:none}main{display:block;height:auto}aside{height:290px}section{padding:14px}#canvas{min-height:150px}.wide section{height:auto}}
 [hidden]{display:none!important}
 #canvas{padding:16px 4px;min-height:210px;background:#fbfcfd}#canvas svg{box-shadow:none}#info{font-size:14px}button:focus-visible{outline:2px solid #168775}#empty{padding:35px}#controls{border-bottom:1px solid #edf1f2}#hint{line-height:1.8}#hint b{color:#076e64}.wide .workspace{max-width:1340px;margin:auto}#info a{font-size:13px}.workspace{grid-template-columns:minmax(0,1fr) 252px}
 @media(max-width:1390px){.workspace{display:block}#info{margin-top:16px}}@media(max-width:740px){.wide aside{display:none}}
-</style>
-<header><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#076e64"/><path d="M7 23V9H19Q25 9 25 15T19 21H13V14H19" fill="none" stroke="white" stroke-width="2.5"/></svg><strong>PinWeave</strong><span> /　Layout Atlas　硬件设计图册　0.7.1</span><div class="grow"></div><button id="stack">图层演示</button><button id="jump">换流演示</button><button id="focus">专注看图</button></header>
-<main><aside><input type="search" id="query" placeholder="搜索编号、器件、厂商或原理" aria-label="搜索图例"><div id="tabs"></div><select id="group" aria-label="主题"></select><div class="muted" id="count"></div><div id="list"></div></aside>
-<section><div id="empty" hidden><h2>没有匹配的图例</h2><p>换一个关键词，或清除主题和编号限制。</p><button onclick="reset()">显示全部</button></div><article><div class="row"><div id="crumb" class="eyebrow"></div><div class="grow"></div><small id="num"></small></div><h1 id="title"></h1><div class="workspace"><div><div class="paper"><div class="tools" id="controls"></div><div id="canvas"></div><footer><button id="prev">← 上一图</button><button id="next">下一图 →</button><div class="grow"></div><small id="level"></small><button id="minus">−</button><button id="fit">适应</button><button id="plus">＋</button></footer><div id="hint"></div></div><div class="note" id="decision"></div><details id="layers"><summary>图层实验　·　底层开槽怎样影响回流？</summary><div id="plane"></div></details><details id="exp"><summary>交互实验　·　同步 Buck 的电流从哪里返回？</summary><div id="lab"></div></details></div><div class="paper" id="info"></div></div></article></section></main>
+#canvas{max-height:72vh;user-select:none;overscroll-behavior:contain}#canvas.magnify{touch-action:none}#explain{color:#006957;font-weight:600;padding:0 16px;min-height:23px}#near button{margin:3px;padding:4px 8px;font-size:13px;text-align:left}#plane button,#lab button{margin:2px}#source{accent-color:#087668;width:auto}label{margin-top:8px}.tools{gap:6px}#controls{border:0;padding:0}#controls:empty{display:none}header button{font-size:13px}</style>
+<header><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#076e64"/><path d="M7 23V9H19Q25 9 25 15T19 21H13V14H19" fill="none" stroke="white" stroke-width="2.5"/></svg><strong>PinWeave</strong><span> /　Layout Atlas　硬件设计图册　0.7.2</span><div class="grow"></div><button id="stack">图层演示</button><button id="jump">换流演示</button><button id="focus">专注看图</button></header>
+<main><aside><input type="search" id="query" placeholder="搜索编号、器件、厂商或原理" aria-label="搜索图例"><label><input type="checkbox" id="source"> 同时检索资料来源</label><div id="tabs"></div><select id="group" aria-label="主题"></select><div class="muted" id="count"></div><div id="list"></div></aside>
+<section><div id="empty" hidden><h2>没有匹配的图例</h2><p>换一个关键词，或清除主题和编号限制。</p><button onclick="reset()">显示全部</button></div><article><div class="row"><div id="crumb" class="eyebrow"></div><div class="grow"></div><small id="num"></small></div><h1 id="title"></h1><div class="workspace"><div><div class="paper"><div class="tools"><div class="tools" id="controls"></div><button id="flip" title="按 V 切换">原位 A/B</button><button id="restore">复位</button></div><div id="canvas"></div><footer><button id="prev">← 上一图</button><button id="next">下一图 →</button><div class="grow"></div><small id="level"></small><button id="minus">−</button><button id="fit">适应</button><button id="plus">＋</button></footer><div id="explain" aria-live="polite"></div><div id="hint"></div></div><div id="near"></div><div class="note" id="decision"></div><details id="layers"><summary>图层实验　·　底层开槽怎样影响回流？</summary><div id="plane"></div></details><details id="exp"><summary>交互实验　·　同步 Buck 的电流从哪里返回？</summary><div id="lab"></div></details></div><div class="paper" id="info"></div></div><button id="toolsReset">恢复图层与实验初始状态</button></article></section></main>
 <script>
 const D=/*DATA*/, $=id=>document.getElementById(id), E=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pad=n=>String(n).padStart(3,'0'),btn=(label,on=false)=>'<button class="'+(on?'on':'')+'">'+E(label)+'</button>';
 const extra=[
+[[86,88],'TI · CSD18540Q5B 引脚示例','https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf'],
+[[67],'TI · TPS62130 封装参考','https://www.ti.com/product/TPS62130'],
 [[40,67,68,70,71,88],'ADI · 开关电源换流路径','https://www.analog.com/en/resources/analog-dialogue/raqs/raq-issue-164.html'],
 [[87],'ADI · Kelvin 四线采样焊盘','https://www.analog.com/en/resources/analog-dialogue/articles/optimize-high-current-sensing-accuracy.html'],
 [[1,2,7,8,9,11,12,31,32,111,112,113,117,118],'TI · 高速接口与参考层 SPRAAR7J','https://www.ti.com/lit/an/spraar7j/spraar7j.pdf'],
@@ -21,12 +23,7 @@ const extra=[
 [[86],'TI · 栅极驱动 SLUA618A','https://www.ti.com/lit/an/slua618a/slua618a.pdf'],
 [[5,106],'ST · 振荡器布局 AN2867','https://www.st.com/resource/en/application_note/an2867-guidelines-for-oscillator-design-on-stm8afals-and-stm32-mcusmpus-stmicroelectronics.pdf'],
 [[73,74,76,77,89],'ADI · 混合信号布局','https://www.analog.com/en/resources/analog-dialogue/articles/what-are-the-basic-guidelines-for-layout-design-of-mixed-signal-pcbs.html']];
-function refs(x){
- let a=x.l;
- if(x.h==='H06')a=a.slice(0,12).filter(([s])=>({电源:/ADI|ST/,射频:/Nordic|乐鑫/,信号完整性:/TI |NXP/,制造装配:/JLC|QFN/,器件布局:/Microchip|WE|ESD/}[x.g]||(/JLC/.test(x.d)?/JLC/:/Altium|TI |ST/)).test(s));
- return a
-}
-const related=x=>extra.filter(r=>r[0].includes(x.n)).map(r=>r.slice(1));
+const refs=x=>x.l,related=x=>x.special;
 let tag='全部',current=D[Number(location.hash.slice(1))-1]||D[66],items=D,zoom=1,mode=0,showLines=true,showZones=true;
 function buttons(id,labels,active,cb){$(id).innerHTML=labels.map((x,i)=>btn(x,active.includes(i))).join('');[...$(id).children].forEach((el,i)=>el.onclick=()=>cb(i))}
 function group(){
@@ -35,14 +32,14 @@ function group(){
 }
 function filter(pick){
  let q=$('query').value.toLowerCase().trim().split(/\s+/);
- items=D.filter(x=>(tag==='全部'||x.h===tag)&&(!$('group').value||x.g===$('group').value)&&q.every(w=>/^#?\d+$/.test(w)?x.n===Number(w.replace('#','')):[pad(x.n),x.h,x.g,x.t,x.d,x.o,x.a,...refs(x).concat(related(x)).map(l=>l[0])].join(' ').toLowerCase().includes(w)));
+ items=D.filter(x=>(tag==='全部'||x.h===tag)&&(!$('group').value||x.g===$('group').value)&&q.every(w=>/^#?\d+$/.test(w)?x.n===Number(w.replace('#','')):[pad(x.n),x.h,x.g,x.t,x.d,x.tags,x.a,...($('source').checked?[x.o,...refs(x).concat(related(x)).map(l=>l[0])]:[])].join(' ').toLowerCase().includes(w)));
  $('count').textContent=items.length+' / 126 张　·　← → 切换';
  $('list').innerHTML=items.map(x=>'<button><small>'+pad(x.n)+'</small>'+E(x.t)+'</button>').join('')||'<p>没有匹配的图例</p><button>清除筛选</button>';
  [...$('list').children].forEach((e,i)=>e.onclick=()=>items.length?select(items[i]):reset());
  $('prev').disabled=$('next').disabled=!items.length;
  $('empty').hidden=!!items.length;document.querySelector('article').hidden=!items.length; if(items.length)select(pick||items[0]);else $('canvas').replaceChildren()
 }
-function reset(pick){tag='全部';$('query').value='';group();filter(pick)}
+function reset(pick){$('source').checked=false;tag='全部';$('query').value='';group();filter(pick)}
 function select(x){
  current=x;let i=items.indexOf(x);
  [...$('list').children].forEach((b,j)=>b.classList.toggle('on',i===j));
@@ -53,7 +50,11 @@ function select(x){
  $('decision').textContent=x.d;
  const anchors=a=>a.map(([s,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+E(u)+'">'+E(s)+' ↗</a>').join('');
  $('info').innerHTML='<h2>'+(x.o?'参考板观察':'读图提示')+'</h2>'+(x.o?x.o.split('\n\n').map(s=>'<p>'+E(s)+'</p>').join(''):'<p>'+E(x.a)+'</p>')+(related(x).length?'<h3>本图专项依据</h3>'+anchors(related(x)):'')+'<h3>'+(x.o?'同组参考板 · 原厂图号':'延伸阅读')+'</h3>'+anchors(refs(x))+'<div class="muted">对照图为原理迁移示意，B 图是假设情形，不代表原板缺陷。仅作布局分析，封装、尺寸与引脚请按目标设计复核。</div>';
- zoom=1;mode=0;showLines=showZones=true;draw();
+ $('near').innerHTML='关联图　'+x.links.map(n=>'<button data-id="'+n+'">'+n+' · '+E(D[n-1].t)+'</button>').join('');
+ $('near').querySelectorAll('button').forEach(el=>el.onclick=()=>reset(D[Number(el.dataset.id)-1]));
+ if(!refs(x).length)$('info').querySelector('h3:last-of-type')?.remove();
+ $('hint').innerHTML+='　滚轮放大，拖动平移。悬停查看带提示的标注。';
+ restore();
  $('layers').open=x.n===1;$('layers').hidden=x.n!==1; $('exp').open=[40,67].includes(x.n);$('exp').hidden=!(x.g.includes('电源')||x.n===40);
  document.querySelector('section').scrollTop=0;location.replace('#'+x.n)
 }
@@ -68,13 +69,13 @@ function draw(){
  }
  if(x.n===110){labels.push('顶层叠加');if(showLines)act.push(4);else {svg.querySelectorAll('.l1,.l2,.l3').forEach(e=>e.remove());svg.querySelectorAll('.l5 text').forEach(e=>{if(e.textContent.includes('顶层投影'))e.textContent='内层 1 · 区域定位'})}}
  }
- buttons('controls',labels,act,i=>{if(i<3){mode=i;zoom=1}else if(i===3)showZones=!showZones;else showLines=!showLines;draw()});
+ buttons('controls',labels,act,i=>{if(i<3){if(mode&&i&&mode!==i){switchSide();return}mode=i;zoom=1}else if(i===3)showZones=!showZones;else showLines=!showLines;draw()});
  if(mode){let top=x.n>=67?0:x.n<=50?55:x.n<=62?36:0;svg.setAttribute('viewBox',[mode===1?0:W/2,top,W/2,H-top-(x.n<=50?42:0)].join(' '))}
  const vb=svg.viewBox.baseVal;svg.setAttribute('width',vb.width);svg.setAttribute('height',vb.height);svg.style.aspectRatio=vb.width+'/'+vb.height;svg.style.overflow='hidden';
  if(mode && x.n>=67)svg.querySelectorAll(':scope > g')[mode===1?1:0].remove();
- $('canvas').replaceChildren(svg);$('canvas').scrollTo(0,0);scale(zoom)
+ annotate(svg);$('explain').textContent='';$('canvas').replaceChildren(svg);$('canvas').scrollTo(0,0);scale(zoom)
 }
-function scale(v){zoom=Math.max(1,Math.min(4,v));$('canvas').firstChild.style.width=100*zoom+'%';$('level').textContent=Math.round(100*zoom)+'%';$('minus').disabled=zoom===1;$('plus').disabled=zoom===4}
+function scale(v){zoom=Math.max(1,Math.min(4,v));$('canvas').firstChild.style.width=100*zoom+'%';$('canvas').classList.toggle('magnify',zoom>1);$('canvas').style.cursor=zoom>1?'grab':'default';$('level').textContent=Math.round(100*zoom)+'%';$('minus').disabled=zoom===1;$('plus').disabled=zoom===4}
 function lab(i=0){
  let paths=['M90 176V55H235V117H530V210H90V176','M235 210V117H530V210H235','M90 176V55H235V210H90V176'];
  let explain=['上管导通。输入端经上管、电感向负载供电，近端输入电容提供脉动电流，电流从地端返回。','下管续流。电感电流方向保持不变，经负载、地端和下管闭合。','比较两个状态，负载与电感属于共用路径。重点压缩输入电容与上下管构成的换流环。橙线表示路径差异，两个开关不会同时导通。'];
@@ -103,5 +104,36 @@ function stack(){
  $('switch').onclick=()=>{reroute=!reroute;stack()}
 }
 $('stack').onclick=()=>{reset(D[0]);$('layers').scrollIntoView({block:'center'})};
+function restore(){
+ flags=[true,true,true,true,true,false,false,false];reroute=false;
+ stack();lab();mode=0;zoom=1;showLines=showZones=true;draw()
+}
+function switchSide(){
+ if(!items.length)return;
+ const frame=$('canvas'),sx=frame.scrollLeft,sy=frame.scrollTop;
+ mode=mode===1?2:1;draw();frame.scrollTo(sx,sy)
+}
+$('source').onchange=()=>filter();
+$('restore').onclick=restore;
+$('flip').onclick=switchSide;
+$('toolsReset').onclick=restore;
+const stage=$('canvas');
+stage.addEventListener('wheel',e=>{
+ if(!e.deltaY||e.ctrlKey||!stage.firstElementChild)return;
+ if(!e.shiftKey&&zoom===1&&e.deltaY>0)return;
+ e.preventDefault();const svg=stage.firstElementChild,r=svg.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width,dy=(e.clientY-r.top)/r.height;
+ scale(zoom*Math.pow(1.16,-Math.sign(e.deltaY)));
+ const v=svg.getBoundingClientRect();
+ stage.scrollBy(v.left+v.width*dx-e.clientX,v.top+v.height*dy-e.clientY)
+},{passive:false});
+let drag=null;
+stage.onpointerdown=e=>{if(e.button!==0||zoom<=1)return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,stage.scrollLeft,stage.scrollTop];stage.style.cursor='grabbing'};
+stage.onpointermove=e=>{if(drag)stage.scrollTo(drag[2]+drag[0]-e.clientX,drag[3]+drag[1]-e.clientY)};
+stage.onlostpointercapture=()=>{drag=null;stage.style.cursor=zoom>1?'grab':'default'};
+function annotate(svg){
+ const tip={CIN:'输入旁路电容，检查 VIN 与 PGND 两端',COUT:'输出电容，核对负载瞬态和回流',SW:'快速变化的开关节点，避开反馈网络',PGND:'功率地，核对返回路径',EP:'裸露焊盘。示意热孔，实际连接和孔工艺依器件资料',VSS_PA:'射频专用返回端，先核对封装',F23:'仅适用于本图 nRF52840 的指定配置',GND:'地参考，确认层间连接',TP:'测试点，与旁边的地触点独立',RSH:'分流电阻，电压取样应避开大电流铜压降',DRV:'栅极驱动器',Rg:'栅极电阻',G:'栅极',D:'漏极',S:'源极',CL:'外接负载电容，按晶体和杂散参数选取',XTAL:'晶体，检查振荡回路',L1:'电感，核对两端节点和下方铜区',TVS:'瞬态抑制器件，检查泄放路径',ADC:'模数转换器',RF:'射频端，核对参考面',ANT:'天线端，结合机壳评估',CLK:'时钟信号，注意邻层耦合'};
+ svg.querySelectorAll('text').forEach(t=>{let label=t.textContent;if(!Object.hasOwn(tip,label))return;let desc=document.createElementNS(svg.namespaceURI,'title');desc.textContent=tip[label];t.append(desc);t.style.cursor='help';t.onpointerenter=()=>{$('explain').textContent=label+' · '+tip[label]};t.onpointerleave=()=>{$('explain').textContent=''}})
+}
+document.addEventListener('keydown',e=>{if(!/INPUT|SELECT|BUTTON/.test(e.target.tagName)&&e.key.toLowerCase()==='v')switchSide()});
 stack();lab();reset(current)
 </script></html>

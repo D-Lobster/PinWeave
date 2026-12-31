@@ -13,3 +13,5 @@ description: "H08 PCB 器件初摆、重排、只摆件审核及布线拥堵诊�
 4. **交付依据。** 给出同倍率全板、分组飞线和关键局部图。按位号和网络说明动作、收益、代价及验证办法。缺图、缺层叠或缺实测时标明未决项。布线后若绕行或换层集中，回查对应器件组。
 
 按需选读 [原厂案例与对照 67–126](../pinweave-pcb/references/PinWeave_Atlas.html#67) · [专项取舍](references/decisions.md) · [对照 63–66](../pinweave-pcb/references/PinWeave_Atlas.html#63) · [射频](../pinweave-rf-pcb/SKILL.md) · [PCB 复核](../pinweave-pcb/SKILL.md)
+
+按需查图时，优先在当前模块目录运行 python -B -X utf8 ../pinweave-pcb/references/atlas_query.py 关键词。按来源查加 --sources。选定图号后将关键词替换为编号并加 --svg 临时目录/图号.svg，直接提取单图。无需将整份 HTML 读入上下文。图例只作对照，按目标器件原厂资料核实。

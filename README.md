@@ -1,4 +1,4 @@
-# PinWeave 0.7.1
+# PinWeave 0.7.2
 
 [Download plugin ZIP](https://github.com/D-Lobster/PinWeave/releases/latest) | [MIT License](LICENSE)
 
@@ -52,4 +52,4 @@ python -B -X utf8 skills/pinweave-layout/tools/layout.py skills/pinweave-layout/
 
 维护图例时编辑 scripts/atlas-source 内的图注和 SVG，运行 python -B -X utf8 scripts/atlas.py 重建图册。运行 python -B -X utf8 scripts/package_plugin.py 自动重建、自检并打包。构建素材不随插件安装。
 
-V0.7.1 保持 126 图。图 67–126 用自绘局部 PCB 展示布局取舍。修改几何后运行 python scripts/draw_h08.py，再运行 python scripts/atlas.py。图形不能作为生产封装或仿真依据。
+V0.7.2 保持 126 图。图 67–126 用自绘局部 PCB 展示布局取舍。修改几何后运行 python scripts/draw_h08.py，再运行 python scripts/atlas.py。图形不能作为生产封装或仿真依据。

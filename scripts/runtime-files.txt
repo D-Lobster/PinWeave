@@ -20,6 +20,8 @@ skills/pinweave-layout/tools/layout.py
 skills/pinweave-layout/tools/test_layout.py
 skills/pinweave-pcb/SKILL.md
 skills/pinweave-pcb/references/PinWeave_Atlas.html
+skills/pinweave-pcb/references/atlas-index.json
+skills/pinweave-pcb/references/atlas_query.py
 skills/pinweave-placement/SKILL.md
 skills/pinweave-placement/references/decisions.md
 skills/pinweave-review/SKILL.md

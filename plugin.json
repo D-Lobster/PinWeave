@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pinweave-plugin",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "按产品需求梳理信号与 IO，绘制、整理和审查原理图，指导 PCB 布局布线、射频匹配与工艺复核，结合实机截图、网表和封装核实改动。",
   "extensions": {
     "com.openai": {
